@@ -1,0 +1,7 @@
+{
+    "extends": "../html_form/tsconfig.json",
+    "include": [
+        "../html_form/types.d.ts",
+        "**/*.ts"
+    ]
+}

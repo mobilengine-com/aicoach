@@ -1,0 +1,7 @@
+node_modules
+dist
+rtab.sqlite*
+html_form/db_schema.ts
+test-results
+playwright-report
+*.log

@@ -1,0 +1,6 @@
+{
+    "extends": "../html_form/tsconfig.json",
+    "include": [
+        "**/*.ts"
+    ],
+}

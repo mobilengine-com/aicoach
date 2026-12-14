@@ -1,0 +1,21 @@
+// this is used by VS Code and tsc for type-checking the HTML form source files
+{
+    "compilerOptions": {
+        // use modern JavaScript features
+        "target": "es2022",
+        // strict type-checking
+        "strict": true,
+        // don't output compiled files, just type-check
+        "noEmit": true,
+        // allow top level await
+        "module": "es2022",
+        // proper module resolution for Node.js
+        "moduleResolution": "bundler",
+        // don't allow typescript-only features, only allow syntax that can be erased to valid JavaScript
+        "erasableSyntaxOnly": true,
+        // fixes ts error in the import in build.ts
+        "allowImportingTsExtensions": true,
+        // enable JSX support for React
+        "jsx": "react-jsx"
+    }
+}

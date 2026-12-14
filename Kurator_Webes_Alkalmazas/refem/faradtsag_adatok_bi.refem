@@ -1,0 +1,21 @@
+<Reftab Name="faradtsag_adatok_bi" xmlns="http://schemas.mobilengine.com/reftab/v1" Access="Hidden" NullOnDelete="true" Push="false">
+	<!-- BI (Fáradtság elemzés dashboard, a Periscope "AI Coach - Fáradtság elemzés" kiváltása): a régi ai_coach warehouse
+	     all_active_passive_data_merged táblája, egyszeri, statikus adathalmaz (2023-02-10 – 2023-09-28; forrás: a Tigaz_Faradtsag_MIRROR
+	     warehouse 2026-11-17-i dumpja; a repó Data/collect_data.sql-je ugyanez a régi, 527 nappal korábbi dátumokkal).
+	     A megoldás nem írja. Csak a dashboard által használt oszlopok; a warehouse vesszős tizedes szövegei (pl. '8,622') itt Float-ok. -->
+	<Columns>
+		<Column Name="id" Type="Integer" PrimaryKey="true" NotNull="true" />
+		<Column Name="user_id" Type="Integer" Indexed="true" />
+		<Column Name="start_datetime" Type="Date" Indexed="true" />
+		<Column Name="user_area_name" Type="Text" Indexed="true" />
+		<Column Name="workday_length" Type="Float" />
+		<Column Name="sum_executed_workorders_time" Type="Float" />
+		<Column Name="sum_travel_distance" Type="Float" />
+		<Column Name="sum_workorders_wo_customer_count" Type="Text" />
+		<Column Name="operation_type_Leszereles" Type="Float" />
+		<Column Name="operation_type_Ellenorzes" Type="Float" />
+		<Column Name="operation_type_Csere" Type="Float" />
+		<Column Name="operation_type_Felszereles" Type="Float" />
+		<Column Name="Q0_2_value" Type="Float" />
+	</Columns>
+</Reftab>

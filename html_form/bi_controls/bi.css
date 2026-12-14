@@ -1,0 +1,197 @@
+/* BI dashboard közös stílusok. A szűrősáv a megjelenési szerződés (periscope-bi-migration skill, references/megjelenes.md)
+   szerint; a kártyák, táblázatok és diagramok színei az élő Periscope McGee dashboardokról kiolvasva (2026-10-19, bi_migracio/stilus.md):
+   fekete táblázatfejléc sárga (#fec231) nagybetűs felirattal, cellarács nélkül, zebra #f5f6f7; FF DIN betűtípus (ha nincs, sans-serif). */
+/* a közös style.css a body-t 40vw-re szűkíti; a dashboard teljes szélességet kap */
+body:has(.bi-root) { width: auto; margin: 0; }
+.bi-root {
+    --bi-bg: #fff;               /* Periscope: fehér lap, a kártyákat a szegély választja el */
+    --bi-card: #fff;
+    --bi-border: #e0e5eb;
+    --bi-grid: #eceff2;
+    --bi-muted: #8a949e;
+    --bi-muted2: #a3abb3;
+    --bi-text: #1f2d3d;
+    --bi-text-table: #2b3640;
+    --bi-strong: #46535f;
+    --bi-tooltip: #3c3340;
+    --bi-head: #000000;          /* Periscope (McGee) táblázatfejléc */
+    --bi-head-text: #fec231;
+    --bi-head-border: #000000;
+    --bi-cell-border: transparent;
+    --bi-cell-text: #131326;
+    --bi-zebra: #f5f6f7;
+    --bi-chart-text: #363649;
+    --bi-accent: #57c2b8;
+    --bi-error: #ee1c1c;
+    background: var(--bi-bg);
+    color: var(--bi-text);
+    font-family: FF_DIN_Regular, DINWeb, DinProRegular, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    min-height: 100vh;
+    padding: 12px;
+    box-sizing: border-box;
+}
+.bi-root *, .bi-root *::before, .bi-root *::after { box-sizing: border-box; }
+/* MUI SvgIcon – CSP miatt az emotion nem injektálja a stílusokat */
+.bi-root svg.MuiSvgIcon-root { fill: currentColor; width: 1em; height: 1em; display: inline-block; flex-shrink: 0; }
+
+.bi-title { font-size: 18px; font-weight: 600; color: var(--bi-strong); margin: 0 0 10px 2px; }
+.bi-title-row { display: flex; align-items: center; gap: 6px; margin: 0 0 10px 2px; position: relative; }
+.bi-title-row .bi-title { margin: 0; }
+.bi-back { margin-left: auto; padding: 6px 3px; border: 0; background: transparent; color: var(--primary-color, #3498db); cursor: pointer; font-size: 14px; font-weight: 500; font-family: inherit; }
+.bi-back:hover { text-decoration: underline; }
+
+/* ---- rács és kártya ---- */
+.bi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.bi-span-2 { grid-column: span 2; }
+.bi-span-3 { grid-column: span 3; }
+.bi-span-6 { grid-column: span 6; }
+@media (max-width: 900px) {
+    .bi-grid { grid-template-columns: minmax(0, 1fr); }
+    .bi-span-2, .bi-span-3, .bi-span-6 { grid-column: span 1; }
+}
+.bi-card { background: var(--bi-card); border: 1px solid var(--bi-border); border-radius: 0; padding: 10px 14px 16px; min-width: 0; position: relative;
+    font-family: FF_DIN_Regular, DinProRegular, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.bi-card-title { font-size: 15px; color: #000; margin-bottom: 8px; }
+.bi-card-body { position: relative; min-height: 120px; }
+.bi-state { display: flex; align-items: center; justify-content: center; min-height: 120px; color: var(--bi-muted); font-size: 12px; text-align: center; }
+.bi-state.bi-error { color: var(--bi-error); }
+/* töltésjelző (Periscope: 90px doboz, 27px küllős ikon, 13px felirat #131326; a TTA bi.css-éből) */
+.bi-spin { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 90px; color: var(--bi-cell-text); font-size: 13px; }
+.bi-loader { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 4; }
+/* kártya-fejléc, ⓘ leírás, ≡ menü és keresőmező (a TTA bi.css-éből) */
+.bi-card-head { display: flex; align-items: flex-start; gap: 6px; }
+.bi-card-head .bi-card-title { flex: 1; min-width: 0; }
+.bi-info { position: relative; display: inline-flex; align-items: center; height: 20px; color: #363649; cursor: default; outline: none; }
+.bi-info:hover, .bi-info:focus { color: #22ab9f; }
+.bi-info svg { width: 12px; height: 12px; display: block; }
+.bi-info-panel { position: absolute; left: -6px; top: calc(100% + 8px); z-index: 20; width: 309px; max-width: calc(100vw - 40px);
+    background: var(--bi-tooltip); color: #e6eaef; border-radius: 4px; padding: 11px 13px 13px; box-shadow: 0 1px 6px 0 rgba(73, 97, 127, 0.14);
+    font-size: 12px; line-height: 15.6px; white-space: pre-wrap; opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0.5s; pointer-events: none; }
+.bi-info-panel::before { content: ""; position: absolute; left: 8px; top: -4px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 4px solid var(--bi-tooltip); }
+.bi-info:hover .bi-info-panel, .bi-info:focus .bi-info-panel { opacity: 1; visibility: visible; }
+.bi-card-tools { display: flex; align-items: center; gap: 2px; opacity: 0; transition: opacity .15s; }
+.bi-card:hover .bi-card-tools, .bi-card:focus-within .bi-card-tools { opacity: 1; }
+@media (hover: none) { .bi-card-tools { opacity: 1; } }
+.bi-icon-btn { border: 0; background: transparent; color: var(--bi-muted); cursor: pointer; padding: 3px; border-radius: 3px; display: inline-flex; font-size: 18px; }
+.bi-icon-btn:hover { color: var(--bi-strong); background: var(--bi-grid); }
+.bi-menu { position: relative; }
+.bi-menu-list { position: absolute; right: 0; top: 100%; z-index: 30; min-width: 220px; background: #fff; border: 1px solid var(--bi-border); border-radius: 4px; box-shadow: 0 4px 14px rgba(0, 0, 0, .12); padding: 4px 0; }
+.bi-menu-item { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: transparent; padding: 7px 12px; font-size: 13px; color: var(--bi-text); cursor: pointer; text-align: left; white-space: nowrap; }
+.bi-menu-item:hover, .bi-menu-item:focus { background: var(--bi-zebra); outline: none; }
+.bi-menu-item svg { font-size: 18px; color: var(--bi-muted); }
+.bi-card-search { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; color: var(--bi-muted); font-size: 18px; }
+.bi-card-search input { flex: 1; padding: 4px 6px; border: 1px solid var(--bi-border); border-radius: 3px; font-size: 12px; }
+
+/* ---- szűrősáv ---- */
+.bi-filters { background: var(--bi-card); border: 1px solid var(--bi-border); border-radius: 4px; margin-bottom: 12px; }
+.bi-filters-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px; cursor: pointer; flex-wrap: wrap; user-select: none; }
+.bi-filters-label { font-size: 12px; font-weight: 600; color: var(--bi-accent); letter-spacing: 0.04em; white-space: nowrap; }
+.bi-filters-none { font-size: 12px; color: var(--bi-muted); }
+.bi-chip { display: inline-flex; align-items: center; gap: 4px; background: #eaf6f5; border: 1px solid #cfe9e6; border-radius: 12px; padding: 2px 4px 2px 9px; font-size: 12px; color: var(--bi-strong); max-width: 320px; }
+.bi-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-chip button { border: 0; background: transparent; cursor: pointer; color: var(--bi-muted); display: inline-flex; padding: 1px; font-size: 14px; }
+.bi-chip button:hover { color: var(--bi-error); }
+.bi-filters-panel { border-top: 1px solid var(--bi-border); }
+/* Periscope-rács (élő, 2026-10-30): a teljes szélességet kitöltő, egyforma széles oszlopok (min. 211px, 1226px-en 5 × 245px);
+   a csukott szekció 35px, a nyitott fix 216px magas, a tartalma (lista, időszak) a cellán belül görget; egy sor cellái egyforma
+   magasak, így a keretvonalak végigérnek és a panel szabályos rács marad */
+.bi-filters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(211px, 1fr)); align-items: stretch; }
+.bi-fcol { border-right: 1px solid var(--bi-border); border-bottom: 1px solid var(--bi-border); min-width: 0; display: flex; flex-direction: column; box-sizing: border-box; }
+.bi-fcol.open { height: 216px; overflow: hidden; }
+.bi-fcol-head { display: flex; align-items: center; gap: 6px; width: 100%; height: 35px; flex-shrink: 0; box-sizing: border-box; border: 0; background: transparent; padding: 7px 9px; cursor: pointer; text-align: left; color: var(--bi-strong); }
+.bi-fcol-head svg { margin-left: auto; font-size: 20px; color: var(--bi-muted); flex-shrink: 0; }
+.bi-fcol-title { font-size: 13px; font-weight: 400; }
+.bi-fcol-count { font-size: 11px; background: var(--bi-accent); color: #fff; border-radius: 9px; padding: 0 6px; }
+.bi-fcol-body { padding: 0 9px 8px; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; }
+.bi-fcol-body > * { flex-shrink: 0; }
+.bi-fcol input[type="search"], .bi-fcol input[type="date"] { width: 100%; padding: 4px 6px; border: 1px solid var(--bi-border); border-radius: 3px; font-size: 12px; margin-bottom: 6px; box-sizing: border-box; }
+.bi-fcol-body > .bi-fcol-list { flex: 1 1 0; min-height: 0; overflow-y: auto; border-top: 1px solid var(--bi-grid); padding: 4px 0 0; }
+.bi-fcol label { display: flex; gap: 6px; align-items: center; font-size: 12px; padding: 2px 0; cursor: pointer; white-space: nowrap; min-width: 0; }
+.bi-fcol label input { flex-shrink: 0; margin: 0; }
+/* a ki nem férő felirat '…'-tal levágva; rávíve a teljes szöveg (FilterBar: hintIfCut) */
+.bi-flabel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-fcol label.bi-all { color: var(--bi-strong); padding-bottom: 4px; }
+@media (max-width: 460px) { .bi-filters-grid { grid-template-columns: 1fr; } }
+.bi-filters-foot { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 8px 12px; border-top: 1px solid var(--bi-border); }
+.bi-link { border: 0; background: transparent; color: var(--bi-muted); text-transform: uppercase; font-size: 11px; letter-spacing: 0.04em; cursor: pointer; margin-right: auto; }
+.bi-btn { border: 1px solid var(--bi-border); background: #fff; border-radius: 3px; padding: 5px 14px; font-size: 12px; cursor: pointer; }
+.bi-btn-primary { background: var(--bi-accent); border-color: var(--bi-accent); color: #fff; }
+
+/* ---- táblázat ---- */
+.bi-table-wrap { overflow: auto; }
+.bi-table { border-collapse: collapse; width: 100%; font-size: 12px; color: var(--bi-cell-text); }
+.bi-table th { position: sticky; top: 0; background: var(--bi-head); color: var(--bi-head-text); font-weight: 400; text-transform: uppercase; text-align: left; padding: 0 8px; height: 30px; white-space: nowrap; cursor: pointer; font-size: 12px; z-index: 1;
+    border-right: 1px solid var(--bi-head-border); border-top: 1px solid var(--bi-head-border); }
+.bi-table th.bi-num, .bi-table td.bi-num { text-align: right; }
+.bi-table td { padding: 4px 8px; white-space: nowrap; max-width: 280px; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid var(--bi-cell-border); border-bottom: 1px solid var(--bi-cell-border); }
+.bi-table tbody tr:nth-child(even) td { background: var(--bi-zebra); }
+.bi-table td { height: 25px; }
+/* pivot: zöld sorfejléc és csoportfejléc (Periscope) */
+.bi-table td.bi-rowhead, .bi-table tbody tr:nth-child(even) td.bi-rowhead { background: var(--bi-head); color: #f9f9f9; text-align: right; border-right: 1px solid var(--bi-head-border); border-bottom: 1px solid var(--bi-head-border); }
+.bi-table th.bi-group { text-align: left; position: static; }
+.bi-table th.bi-group-empty { background: #fff; border: 0; }
+.bi-table th.bi-group-row { position: static; }
+.bi-table td.bi-idx { color: var(--bi-cell-text); text-align: right; width: 1%; }
+.bi-table tbody tr.bi-click { cursor: pointer; }
+.bi-table tbody tr.bi-click:hover td { background: #eaf6f5; }
+
+/* ---- drilldown ---- */
+.bi-drill-backdrop { position: fixed; inset: 0; background: rgba(31, 45, 61, 0.35); z-index: 20; display: flex; align-items: flex-start; justify-content: center; padding: 24px 12px; overflow-y: auto; }
+.bi-drill { background: var(--bi-bg, #f7f8f9); border-radius: 6px; width: min(1200px, 100%); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25); }
+.bi-drill-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; font-size: 15px; font-weight: 600; color: #46535f; border-bottom: 1px solid #e4e8ec; }
+.bi-drill-close { border: 0; background: transparent; cursor: pointer; font-size: 20px; color: #8a949e; display: inline-flex; }
+.bi-drill-close:hover { color: #1f2d3d; }
+.bi-drill-body { padding: 12px; }
+
+/* ---- diagramok ---- */
+.bi-chart { position: relative; width: 100%; }
+.bi-chart-row { display: flex; gap: 10px; align-items: flex-start; }
+.bi-chart-plot { flex: 1 1 auto; min-width: 0; position: relative; }
+.bi-legend { flex: 0 0 auto; max-width: 200px; max-height: 260px; overflow-y: auto; border: 1px solid var(--bi-grid); border-radius: 0; padding: 4px 6px; font-size: 11px; color: var(--bi-chart-text); }
+.bi-legend-item { display: flex; align-items: center; gap: 5px; padding: 1px 0; cursor: pointer; white-space: nowrap; }
+.bi-legend-item.bi-off { opacity: 0.35; }
+/* Görgetősáv a kártyán (jelmagyarázat, tábla) csak egérrel rávíve vagy fókuszban látszik, mint a Periscope-ban; a helye
+   megmarad, így rávivéskor nem ugrik a tartalom. */
+.bi-card .bi-legend, .bi-card .bi-table-wrap { scrollbar-color: transparent transparent; }
+.bi-card:hover .bi-legend, .bi-card:hover .bi-table-wrap, .bi-card:focus-within .bi-legend, .bi-card:focus-within .bi-table-wrap { scrollbar-color: auto; }
+.bi-swatch { width: 10px; height: 10px; border-radius: 0; flex: 0 0 10px; display: inline-block; }
+/* Diagram-tooltip (ChartTooltip, a TTA bi.css-éből átvéve): az elemhez rögzül, nem követi az egeret; ha fölötte nem fér el, alá kerül */
+.bi-tooltip { position: absolute; pointer-events: none; z-index: 5; background: var(--bi-tooltip); color: #fff; border-radius: 3px; padding: 12px;
+    box-shadow: 1px 1px 2px 2px rgba(0, 0, 0, 0.1); white-space: nowrap; min-width: 90px; font-size: 12px;
+    font-family: FF_DIN_Medium, DinProMedium, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    transform: translate(-50%, -100%); margin-top: -10px; transition: left 0.12s ease-out, top 0.12s ease-out; }
+.bi-tooltip.bi-tt-below { transform: translate(-50%, 0); margin-top: 10px; }
+.bi-tooltip .bi-tt-val { font-size: 30px; line-height: 36px; padding: 0 5px 12px 0; border-bottom: 1px solid; }
+.bi-tooltip .bi-tt-cat { text-transform: uppercase; margin-top: 9px; }
+.bi-tooltip .bi-tt-cat + .bi-tt-cat { margin-top: 7px; }
+.bi-tooltip .bi-tt-rows { padding: 9px 0 12px; border-bottom: 1px solid; }
+.bi-tooltip .bi-tt-row { display: flex; justify-content: space-between; gap: 32px; text-transform: uppercase; }
+.bi-tooltip .bi-tt-row + .bi-tt-row { margin-top: 7px; }
+.bi-tooltip .bi-tt-arrow { position: absolute; top: 100%; width: 0; height: 0; margin-left: -10px;
+    border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 10px solid var(--bi-tooltip); }
+.bi-tooltip.bi-tt-below .bi-tt-arrow { top: auto; bottom: 100%; border-top: 0; border-bottom: 10px solid var(--bi-tooltip); }
+/* üres helykitöltő a rácsban (a Periscope elrendezésében egyedül álló félszéles kártyák mellé) */
+.bi-spacer { min-height: 0; }
+@media (max-width: 900px) { .bi-spacer { display: none; } }
+/* dátum-gyorsválasztók a szűrőpanelen */
+.bi-date-presets { display: flex; flex-direction: column; gap: 1px; margin-bottom: 6px; }
+.bi-date-custom { display: flex; flex-direction: column; gap: 4px; margin: 2px 0 6px 20px; }
+
+/* ---- számcsempe (Periscope bignumber, McGee): 4 egyforma csempe soronként ---- */
+.bi-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; grid-column: span 6; }
+.bi-kpi-span-2 { grid-column: span 2; }
+.bi-kpi { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 150px; text-align: center; }
+.bi-kpi-value { font-size: 44px; font-weight: 300; color: var(--bi-chart-text); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.bi-kpi-title { font-size: 13px; color: var(--bi-chart-text); margin-top: 10px; }
+.bi-kpi .bi-state { min-height: 60px; }
+/* Periscope bignumber, egérrel rávíve: kis betűs cím és ≡ felül, "Original Value" alul (érintésre / fókuszban is) */
+.bi-kpi-hover { position: absolute; opacity: 0; transition: opacity .12s; }
+.bi-kpi:hover .bi-kpi-hover, .bi-kpi:focus-within .bi-kpi-hover { opacity: 1; }
+.bi-kpi-hover-head { top: 6px; left: 14px; right: 8px; display: flex; align-items: center; gap: 6px; text-align: left; }
+.bi-kpi-hover-title { flex: 1; min-width: 0; font-size: 13px; color: #000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-kpi-original { bottom: 6px; left: 0; right: 0; font-size: 10px; color: var(--bi-chart-text); }
+@media (max-width: 900px) { .bi-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: span 1; } }
+.bi-kpi-row.bi-kpi-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bi-kpi.bi-kpi-small { min-height: 100px; }
+.bi-kpi-small .bi-kpi-value { font-size: 34px; }

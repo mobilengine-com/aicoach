@@ -1,0 +1,34 @@
+# node dependencies
+node_modules
+
+# these are HTML form sources
+html_form
+
+# test files, not RFS
+tests
+
+# build files for HTML forms
+build
+vite.config.ts
+vitest.config.ts
+eslint.config.ts
+playwright.config.ts
+package.json
+package-lock.json
+
+# mebt used during build
+mebt
+
+# others
+.history/
+.claude/
+.cache/
+docs
+test-results
+playwright-report
+
+# a régi Periscope warehouse adatdumpja (forrás a _bi importhoz, nem a megoldás része)
+Data
+
+# helyi szimulátor adatbázis
+rtab.sqlite*
